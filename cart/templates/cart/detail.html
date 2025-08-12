@@ -1,0 +1,46 @@
+{% extends 'store/base.html' %}
+{% block title %}Koszyk{% endblock %}
+{% block content %}
+
+<h1 class="mb-4">Twój koszyk</h1>
+
+{% if cart %}
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Produkt</th>
+                <th>Ilość</th>
+                <th>Cena</th>
+                <th>Razem</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.price }} zł</td>
+                    <td>{{ item.total_price }} zł</td>
+                    <td>
+                        <a href="{% url 'cart_remove' item.product.id %}" class="btn btn-sm btn-outline-danger">🗑</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-end">
+        <h4>Łącznie do zapłaty: <strong>{{ cart.get_total_price }} zł</strong></h4>
+    </div>
+
+    <a href="{% url 'product_list' %}" class="btn btn-secondary mt-3">← Kontynuuj zakupy</a>
+    <a href="{% url 'order_create' %}" class="btn btn-success mt-3">Przejdź do zamówienia</a>
+
+{% else %}
+    <p>Twój koszyk jest pusty.</p>
+    <a href="{% url 'product_list' %}" class="btn btn-primary mt-3">Zobacz produkty</a>
+
+{% endif %}
+
+{% endblock %}
