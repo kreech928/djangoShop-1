@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'store',
     'cart',
     'orders',
+#    "accounts"
 ]
 
 MIDDLEWARE = [
@@ -131,6 +132,9 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'product_list'
+LOGOUT_REDIRECT_URL = 'product_list'
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-

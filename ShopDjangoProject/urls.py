@@ -24,7 +24,7 @@ urlpatterns = [
     path('', include('store.urls')),
     path('cart/', include('cart.urls')),
     path('order/', include('orders.urls')),
-
+    path('accounts/', include('django.contrib.auth.urls')),
 ]
 
 if settings.DEBUG:
