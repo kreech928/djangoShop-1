@@ -1,16 +1,23 @@
 from django.db import models
+from django.conf import settings
 
 class Order(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True, blank=True,
+        on_delete=models.SET_NULL,
+        related_name='orders'
+    )
     first_name = models.CharField(max_length=50)
-    last_name = models.CharField(max_length=50)
-    email = models.EmailField()
-    address = models.CharField(max_length=250)
-    postal_code = models.CharField(max_length=20)
-    city = models.CharField(max_length=100)
-    created = models.DateTimeField(auto_now_add=True)
+    last_name  = models.CharField(max_length=50)
+    email      = models.EmailField()
+    address    = models.CharField(max_length=250)
+    postal_code= models.CharField(max_length=20)
+    city       = models.CharField(max_length=100)
+    created    = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Zamówienie {self.id}"
+        return f"Order: {self.id}"
 
     def get_total_cost(self):
         return sum(item.get_cost() for item in self.items.all())
