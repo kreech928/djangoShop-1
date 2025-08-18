@@ -7,13 +7,14 @@
 <body>
 
 </body>
-</html>a{% extends "store/base.html" %}
+{% extends "store/base.html" %}
 {% block title %}Rejestracja{% endblock %}
 {% block content %}
     <h2>Załóż konto</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button class="btn btn-primary" type="submit">Zarejestruj</button>
+        <button class="btn btn-success" type="submit">Zarejestruj</button>
+        <a class="btn btn-link" href="{% url 'login' %}">Masz konto? Zaloguj się</a>
     </form>
 {% endblock %}
