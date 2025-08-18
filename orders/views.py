@@ -1,7 +1,8 @@
 from django.shortcuts import render
-from .models import OrderItem
+from .models import OrderItem, Order
 from .forms import OrderCreateForm
 from cart.cart import Cart
+from django.contrib.auth.decorators import login_required
 
 def order_create(request):
     cart = Cart(request)
@@ -24,3 +25,8 @@ def order_create(request):
     else:
         form = OrderCreateForm()
     return render(request, 'orders/order_create.html', {'cart': cart, 'form': form})
+
+@login_required
+def orders_history(request):
+    orders = Order.objects.filter(user=request.user).order_by('-created')
+    return render(request, 'orders/orders_history.html', {'orders': orders})
